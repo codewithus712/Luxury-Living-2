@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AURA Properties — Luxury real estate development. Building the Future of Luxury Living. Exceptional properties in prime global locations.">
+<meta name="keywords" content="luxury real estate, premium properties, high-end homes, luxury apartments, investment properties">
+<title>AURA Properties — Luxury Living. Exceptional Investments.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8C98A;
+  --gold-dark: #A07840;
+  --navy: #0A0F1E;
+  --navy-mid: #111827;
+  --navy-soft: #1C2541;
+  --cream: #F5F0E8;
+  --cream-dark: #E8E0D0;
+  --white: #FAFAF8;
+  --text-dim: rgba(245,240,232,0.6);
+  --text-muted: rgba(245,240,232,0.4);
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(201,169,110,0.2);
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Josefin Sans', sans-serif;
+}
+[data-theme="light"] {
+  --navy: #F8F5EF;
+  --navy-mid: #EDE8DF;
+  --navy-soft: #E0D9CC;
+  --cream: #1A1A2E;
+  --cream-dark: #2D2D4E;
+  --white: #0F0F1A;
+  --text-dim: rgba(26,26,46,0.65);
+  --text-muted: rgba(26,26,46,0.45);
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(160,120,64,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--navy);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-weight:300;
+  letter-spacing:0.02em;
+  overflow-x:hidden;
+  transition:background var(--transition), color var(--transition);
+}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:fadeInPage 0.6s ease forwards;}
+.page.active{display:block;}
+@keyframes fadeInPage{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 4vw;
+  height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.5s ease;
+}
+nav.scrolled{
+  background:rgba(10,15,30,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+}
+[data-theme="light"] nav.scrolled{background:rgba(248,245,239,0.92);}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  font-weight:300;
+  letter-spacing:0.15em;
+  color:var(--gold);
+  cursor:pointer;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--cream);font-weight:200;}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;
+  transition:color 0.3s;cursor:pointer;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-actions{display:flex;align-items:center;gap:1rem;}
+.theme-toggle{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1rem;transition:all 0.3s;
+}
+.theme-toggle:hover{background:var(--gold);border-color:var(--gold);}
+.btn-nav{
+  font-family:var(--font-body);font-size:0.68rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:9px 22px;border-radius:1px;
+  background:var(--gold);color:var(--navy);
+  border:none;cursor:pointer;font-weight:400;
+  transition:all 0.3s;
+}
+.btn-nav:hover{background:var(--gold-light);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{width:24px;height:1px;background:var(--cream);transition:all 0.3s;}
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;
+  background:rgba(10,15,30,0.97);backdrop-filter:blur(20px);
+  padding:2rem;z-index:999;
+  border-bottom:1px solid var(--glass-border);
+}
+.mobile-menu.open{display:block;}
+.mobile-menu a{
+  display:block;padding:1rem 0;
+  font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;
+  border-bottom:1px solid var(--glass-border);cursor:pointer;
+}
+.mobile-menu a:hover{color:var(--gold);}
+
+/* HERO */
+#hero{
+  height:100vh;min-height:700px;
+  position:relative;display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg, rgba(10,15,30,0.75) 0%, rgba(10,15,30,0.3) 50%, rgba(28,37,65,0.6) 100%),
+    url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=80') center/cover no-repeat;
+  transform:scale(1.05);
+  animation:heroZoom 12s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.05);}to{transform:scale(1.12);}}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1400px;margin:0 auto;width:100%;
+  padding:0 4vw;
+}
+.hero-eyebrow{
+  font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:slideUp 0.8s 0.3s forwards;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(3rem, 7vw, 6.5rem);
+  font-weight:300;line-height:1.05;
+  max-width:700px;margin-bottom:1.5rem;
+  opacity:0;animation:slideUp 0.8s 0.5s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold-light);}
+.hero-sub{
+  font-size:0.8rem;letter-spacing:0.12em;line-height:1.9;
+  color:var(--text-dim);max-width:400px;margin-bottom:3rem;
+  opacity:0;animation:slideUp 0.8s 0.7s forwards;
+}
+.hero-ctas{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:slideUp 0.8s 0.9s forwards;
+}
+.btn-primary{
+  font-family:var(--font-body);font-size:0.72rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:16px 38px;
+  background:var(--gold);color:var(--navy);
+  border:none;cursor:pointer;font-weight:400;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transform:translateX(-100%);transition:transform 0.4s;
+}
+.btn-primary:hover::after{transform:translateX(100%);}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-outline{
+  font-family:var(--font-body);font-size:0.72rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:15px 38px;
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(245,240,232,0.4);cursor:pointer;font-weight:400;
+  transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:var(--text-muted);font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  opacity:0;animation:slideUp 0.8s 1.2s forwards;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+.hero-stats{
+  position:absolute;right:4vw;bottom:6rem;
+  display:flex;flex-direction:column;gap:2rem;
+  opacity:0;animation:slideLeft 0.8s 1.1s forwards;
+}
+.hero-stat{text-align:right;}
+.hero-stat-num{
+  font-family:var(--font-display);
+  font-size:2.2rem;font-weight:300;color:var(--gold);
+  line-height:1;
+}
+.hero-stat-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:0.25rem;}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+
+/* SECTION DEFAULTS */
+section{padding:7rem 4vw;}
+.section-inner{max-width:1400px;margin:0 auto;}
+.section-label{
+  font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:300;
+  line-height:1.15;margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--gold-light);}
+.divider{width:60px;height:1px;background:var(--gold);margin-bottom:3rem;}
+
+/* FEATURED PROPERTIES */
+#featured{background:var(--navy-mid);}
+.featured-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;}
+.featured-header .right{text-align:right;}
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--glass-border);}
+.prop-card{
+  background:var(--navy);
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform 0.4s;
+}
+.prop-card:hover{transform:translateY(-4px);}
+.prop-card-img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  display:block;transition:transform 0.6s ease;
+  background:var(--navy-soft);
+}
+.prop-card:hover .prop-card-img{transform:scale(1.05);}
+.prop-card-body{padding:1.5rem;}
+.prop-tag{
+  font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.5rem;
+}
+.prop-name{
+  font-family:var(--font-display);font-size:1.3rem;font-weight:400;
+  margin-bottom:0.4rem;
+}
+.prop-loc{font-size:0.68rem;letter-spacing:0.1em;color:var(--text-dim);margin-bottom:1rem;}
+.prop-desc{font-size:0.72rem;line-height:1.8;color:var(--text-dim);margin-bottom:1.2rem;}
+.prop-footer{display:flex;justify-content:space-between;align-items:center;}
+.prop-price{
+  font-family:var(--font-display);font-size:1.4rem;color:var(--gold);font-weight:400;
+}
+.prop-details{display:flex;gap:1rem;font-size:0.62rem;letter-spacing:0.1em;color:var(--text-muted);}
+.prop-details span{display:flex;align-items:center;gap:0.3rem;}
+.prop-card-overlay{
+  position:absolute;inset:0;background:rgba(10,15,30,0.9);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.prop-card:hover .prop-card-overlay{opacity:1;pointer-events:auto;}
+.prop-card-overlay button{
+  font-family:var(--font-body);font-size:0.7rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:14px 32px;background:var(--gold);color:var(--navy);
+  border:none;cursor:pointer;font-weight:400;
+  transition:background 0.3s;
+}
+.prop-card-overlay button:hover{background:var(--gold-light);}
+
+/* LARGE FEATURED */
+.prop-large{grid-column:span 2;position:relative;}
+.prop-large .prop-card-img{aspect-ratio:16/9;}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.why-visual{
+  position:relative;
+  aspect-ratio:3/4;
+  background:linear-gradient(135deg,var(--navy-soft),var(--navy));
+  overflow:hidden;
+}
+.why-img{
+  width:100%;height:100%;object-fit:cover;
+  background:linear-gradient(135deg,var(--navy-soft) 0%,var(--navy) 100%);
+}
+.why-badge{
+  position:absolute;bottom:2rem;right:-1.5rem;
+  background:var(--gold);color:var(--navy);
+  padding:1.5rem 2rem;text-align:center;
+}
+.why-badge-num{font-family:var(--font-display);font-size:2.8rem;font-weight:300;line-height:1;}
+.why-badge-text{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;margin-top:0.3rem;}
+.why-features{display:flex;flex-direction:column;gap:2rem;margin-top:3rem;}
+.why-feature{
+  display:flex;gap:1.5rem;align-items:flex-start;
+  padding:1.5rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  transition:border-color 0.3s;
+}
+.why-feature:hover{border-color:var(--gold);}
+.why-icon{
+  width:44px;height:44px;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;color:var(--gold);
+}
+.why-feature h4{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;}
+.why-feature p{font-size:0.72rem;line-height:1.8;color:var(--text-dim);}
+
+/* STATS */
+#stats{
+  background:var(--gold);color:var(--navy);
+  padding:5rem 4vw;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:1400px;margin:0 auto;
+  divide:1px solid rgba(10,15,30,0.15);
+}
+.stat-item{
+  text-align:center;padding:2rem;
+  border-right:1px solid rgba(10,15,30,0.15);
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:var(--font-display);font-size:4rem;font-weight:300;
+  line-height:1;color:var(--navy);
+}
+.stat-suffix{font-size:2rem;}
+.stat-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.7;margin-top:0.5rem;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--navy-soft);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.testi-card{
+  padding:2.5rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.testi-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.testi-card::before{
+  content:'"';
+  font-family:var(--font-display);font-size:8rem;
+  color:var(--gold);opacity:0.1;
+  position:absolute;top:-1rem;left:1.5rem;
+  line-height:1;
+}
+.testi-text{
+  font-family:var(--font-display);font-size:1.1rem;font-style:italic;
+  line-height:1.7;margin-bottom:2rem;color:var(--cream-dark);
+}
+[data-theme="light"] .testi-text{color:var(--cream);}
+.testi-author{display:flex;align-items:center;gap:1rem;}
+.testi-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.2rem;color:var(--navy);
+  font-weight:500;
+}
+.testi-info h5{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;}
+.testi-info span{font-size:0.65rem;color:var(--text-muted);letter-spacing:0.1em;}
+.testi-stars{color:var(--gold);font-size:0.7rem;letter-spacing:0.1rem;margin-bottom:0.5rem;}
+
+/* CONTACT PREVIEW */
+#contact-preview{
+  background:
+    linear-gradient(135deg,rgba(10,15,30,0.9) 0%,rgba(28,37,65,0.85) 100%),
+    url('https://images.unsplash.com/photo-1560184897-ae75f418493e?w=1920&q=80') center/cover no-repeat;
+  text-align:center;padding:8rem 4vw;
+}
+#contact-preview .section-label{justify-content:center;}
+#contact-preview .section-label::before{display:none;}
+#contact-preview .divider{margin:1.5rem auto 3rem;}
+#contact-preview p{font-size:0.8rem;line-height:2;color:var(--text-dim);max-width:500px;margin:0 auto 3rem;}
+
+/* FOOTER */
+footer{
+  background:var(--navy-mid);
+  border-top:1px solid var(--glass-border);
+  padding:5rem 4vw 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;max-width:1400px;margin:0 auto 4rem;
+}
+.footer-brand .nav-logo{font-size:1.8rem;display:block;margin-bottom:1rem;}
+.footer-desc{font-size:0.72rem;line-height:1.9;color:var(--text-dim);max-width:280px;margin-bottom:2rem;}
+.footer-social{display:flex;gap:0.8rem;}
+.social-icon{
+  width:36px;height:36px;border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;color:var(--text-dim);cursor:pointer;
+  transition:all 0.3s;
+}
+.social-icon:hover{border-color:var(--gold);color:var(--gold);}
+.footer-col h5{
+  font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:0.8rem;}
+.footer-col a{
+  font-size:0.72rem;color:var(--text-dim);text-decoration:none;
+  transition:color 0.3s;cursor:pointer;
+}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid var(--glass-border);
+  padding-top:2rem;max-width:1400px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:0.65rem;letter-spacing:0.1em;color:var(--text-muted);}
+
+/* LISTINGS PAGE */
+.page-hero{
+  height:45vh;min-height:350px;
+  background:
+    linear-gradient(135deg,rgba(10,15,30,0.85) 0%,rgba(28,37,65,0.75) 100%),
+    url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80') center/cover no-repeat;
+  display:flex;align-items:flex-end;
+  padding:0 4vw 4rem;
+  margin-top:70px;
+}
+.page-hero-content{max-width:1400px;width:100%;}
+.page-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;line-height:1.1;
+}
+.page-hero p{font-size:0.78rem;letter-spacing:0.12em;color:var(--text-dim);margin-top:0.75rem;}
+
+/* FILTERS */
+.filter-bar{
+  background:var(--navy-mid);
+  border-bottom:1px solid var(--glass-border);
+  padding:1.5rem 4vw;
+  position:sticky;top:70px;z-index:90;
+}
+.filter-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;gap:1rem;flex-wrap:wrap;align-items:center;
+}
+.filter-group{display:flex;flex-direction:column;gap:0.3rem;}
+.filter-group label{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted);}
+.filter-select,.filter-input{
+  font-family:var(--font-body);font-size:0.72rem;letter-spacing:0.05em;
+  padding:8px 14px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--cream);outline:none;cursor:pointer;
+  transition:border-color 0.3s;min-width:160px;
+}
+.filter-select:focus,.filter-input:focus{border-color:var(--gold);}
+[data-theme="light"] .filter-select,[data-theme="light"] .filter-input{color:var(--cream);}
+.filter-select option{background:var(--navy-mid);}
+.btn-filter{
+  font-family:var(--font-body);font-size:0.68rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:9px 24px;
+  background:var(--gold);color:var(--navy);
+  border:none;cursor:pointer;font-weight:400;
+  transition:background 0.3s;margin-top:auto;
+}
+.btn-filter:hover{background:var(--gold-light);}
+.btn-filter-clear{
+  font-family:var(--font-body);font-size:0.68rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:8px 20px;
+  background:transparent;color:var(--text-dim);
+  border:1px solid var(--glass-border);cursor:pointer;
+  transition:all 0.3s;margin-top:auto;
+}
+.btn-filter-clear:hover{border-color:var(--gold);color:var(--gold);}
+
+/* LISTINGS GRID */
+.listings-section{padding:4rem 4vw;}
+.listings-inner{max-width:1400px;margin:0 auto;}
+.listings-info{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:2rem;flex-wrap:wrap;gap:1rem;
+}
+.listings-count{font-size:0.72rem;letter-spacing:0.1em;color:var(--text-dim);}
+.listings-count strong{color:var(--gold);}
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.listing-card{
+  background:var(--navy-mid);
+  overflow:hidden;cursor:pointer;
+  border:1px solid transparent;
+  transition:all 0.3s;
+}
+.listing-card:hover{border-color:var(--glass-border);transform:translateY(-3px);}
+.listing-card-img-wrap{position:relative;overflow:hidden;}
+.listing-card-img{
+  width:100%;aspect-ratio:16/11;object-fit:cover;
+  display:block;transition:transform 0.5s;
+  background:var(--navy-soft);
+}
+.listing-card:hover .listing-card-img{transform:scale(1.04);}
+.listing-badge{
+  position:absolute;top:1rem;left:1rem;
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:5px 12px;background:var(--gold);color:var(--navy);font-weight:400;
+}
+.listing-card-body{padding:1.5rem;}
+.listing-name{font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:0.3rem;}
+.listing-loc{font-size:0.65rem;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:0.8rem;}
+.listing-desc{font-size:0.7rem;line-height:1.8;color:var(--text-dim);margin-bottom:1rem;}
+.listing-meta{display:flex;gap:1.2rem;font-size:0.62rem;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:1.2rem;}
+.listing-footer{display:flex;justify-content:space-between;align-items:center;}
+.listing-price{font-family:var(--font-display);font-size:1.3rem;color:var(--gold);}
+.btn-details{
+  font-family:var(--font-body);font-size:0.62rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:9px 20px;
+  background:transparent;color:var(--cream);
+  border:1px solid var(--glass-border);cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-details:hover{border-color:var(--gold);color:var(--gold);}
+
+/* PROPERTY DETAIL PAGE */
+.detail-page{padding:5rem 4vw;margin-top:70px;}
+.detail-inner{max-width:1400px;margin:0 auto;}
+.detail-nav{display:flex;align-items:center;gap:0.5rem;margin-bottom:2.5rem;font-size:0.65rem;letter-spacing:0.1em;color:var(--text-muted);}
+.detail-nav a{color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color 0.3s;}
+.detail-nav a:hover{color:var(--gold);}
+.detail-nav span{color:var(--gold);}
+.detail-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.detail-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;}
+.detail-loc{font-size:0.72rem;letter-spacing:0.1em;color:var(--text-dim);margin-top:0.4rem;}
+.detail-price{font-family:var(--font-display);font-size:2.5rem;color:var(--gold);text-align:right;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:4px;margin-bottom:4rem;
+  height:520px;
+}
+.gallery-main{grid-row:span 2;overflow:hidden;}
+.gallery-main img,.gallery-thumb img{width:100%;height:100%;object-fit:cover;cursor:pointer;transition:transform 0.4s;}
+.gallery-main img:hover,.gallery-thumb img:hover{transform:scale(1.03);}
+.gallery-thumb{overflow:hidden;}
+.detail-body{display:grid;grid-template-columns:1fr 360px;gap:3rem;align-items:start;}
+.detail-main{}
+.detail-desc{font-size:0.78rem;line-height:2;color:var(--text-dim);margin-bottom:2.5rem;}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem;}
+.feature-item{
+  padding:1.5rem 1rem;text-align:center;
+  background:var(--glass);border:1px solid var(--glass-border);
+  transition:border-color 0.3s;
+}
+.feature-item:hover{border-color:var(--gold);}
+.feature-icon{font-size:1.5rem;margin-bottom:0.5rem;}
+.feature-val{font-family:var(--font-display);font-size:1.4rem;color:var(--gold);}
+.feature-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:0.2rem;}
+.amenities-list{display:flex;flex-wrap:wrap;gap:0.7rem;margin-bottom:2.5rem;}
+.amenity-tag{
+  font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:7px 16px;
+  background:var(--glass);border:1px solid var(--glass-border);color:var(--text-dim);
+  transition:all 0.3s;
+}
+.amenity-tag:hover{border-color:var(--gold);color:var(--gold);}
+.map-placeholder{
+  height:280px;
+  background:var(--navy-soft);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--glass-border);
+  font-size:0.72rem;letter-spacing:0.1em;color:var(--text-muted);
+  margin-bottom:2.5rem;
+  overflow:hidden;
+  position:relative;
+}
+.map-placeholder iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+
+/* SIDEBAR */
+.detail-sidebar{}
+.agent-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:2rem;margin-bottom:1.5rem;
+}
+.agent-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.agent-avatar{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.3rem;color:var(--navy);
+}
+.agent-name{font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;}
+.agent-role{font-size:0.62rem;letter-spacing:0.12em;color:var(--gold);}
+.agent-contact{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.5rem;}
+.agent-contact a{font-size:0.7rem;color:var(--text-dim);text-decoration:none;transition:color 0.3s;}
+.agent-contact a:hover{color:var(--gold);}
+.contact-form{
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:2rem;
+}
+.contact-form h4{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;color:var(--gold);}
+.form-group{margin-bottom:1rem;}
+.form-group label{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:0.4rem;}
+.form-control{
+  width:100%;font-family:var(--font-body);font-size:0.72rem;
+  padding:10px 14px;
+  background:var(--navy);border:1px solid var(--glass-border);
+  color:var(--cream);outline:none;letter-spacing:0.05em;
+  transition:border-color 0.3s;
+}
+.form-control:focus{border-color:var(--gold);}
+textarea.form-control{resize:vertical;min-height:90px;}
+.btn-submit{
+  width:100%;font-family:var(--font-body);font-size:0.7rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:13px;
+  background:var(--gold);color:var(--navy);
+  border:none;cursor:pointer;font-weight:400;
+  transition:background 0.3s;margin-top:0.5rem;
+}
+.btn-submit:hover{background:var(--gold-light);}
+.btn-schedule{
+  width:100%;font-family:var(--font-body);font-size:0.7rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  padding:13px;margin-bottom:1rem;
+  background:transparent;color:var(--cream);
+  border:1px solid var(--gold);cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-schedule:hover{background:var(--gold);color:var(--navy);}
+
+/* CONTACT PAGE */
+.contact-page{padding:5rem 4vw;margin-top:70px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1400px;margin:0 auto;align-items:start;}
+.contact-info h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;margin-bottom:1rem;}
+.contact-info p{font-size:0.78rem;line-height:2;color:var(--text-dim);margin-bottom:2.5rem;}
+.contact-details{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2.5rem;}
+.contact-detail{display:flex;gap:1rem;align-items:flex-start;}
+.contact-detail-icon{
+  width:40px;height:40px;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--gold);flex-shrink:0;
+}
+.contact-detail h5{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem;}
+.contact-detail p{font-size:0.72rem;color:var(--text-dim);margin:0;line-height:1.7;}
+.social-row{display:flex;gap:0.8rem;margin-bottom:2.5rem;}
+.contact-map{
+  height:220px;background:var(--navy-soft);
+  border:1px solid var(--glass-border);overflow:hidden;position:relative;
+}
+.contact-map iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.contact-form-full{
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:2.5rem;
+}
+.contact-form-full h3{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:0.5rem;}
+.contact-form-full > p{font-size:0.72rem;color:var(--text-dim);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.success-msg{
+  display:none;text-align:center;padding:2rem;
+  background:rgba(201,169,110,0.1);border:1px solid var(--gold);
+}
+.success-msg h4{font-family:var(--font-display);font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;}
+.success-msg p{font-size:0.72rem;color:var(--text-dim);}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,15,30,0.95);
+  z-index:2000;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(10px);padding:2rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--navy-mid);border:1px solid var(--glass-border);
+  padding:2.5rem;max-width:480px;width:100%;
+  animation:slideUp 0.4s ease forwards;
+}
+.modal h3{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:0.5rem;}
+.modal p{font-size:0.72rem;color:var(--text-dim);margin-bottom:2rem;}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  width:36px;height:36px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1.1rem;color:var(--text-dim);
+  transition:all 0.3s;
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold);}
+.modal{position:relative;}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(25px);transition:all 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* NOTIFICATION */
+.notif{
+  position:fixed;bottom:2rem;right:2rem;z-index:3000;
+  background:var(--gold);color:var(--navy);
+  padding:1rem 1.5rem;
+  font-size:0.72rem;letter-spacing:0.1em;
+  transform:translateY(100px);opacity:0;
+  transition:all 0.4s;
+}
+.notif.show{transform:translateY(0);opacity:1;}
+
+/* NO RESULTS */
+.no-results{
+  text-align:center;padding:5rem 2rem;
+  grid-column:span 3;
+}
+.no-results h3{font-family:var(--font-display);font-size:2rem;color:var(--text-dim);margin-bottom:1rem;}
+.no-results p{font-size:0.78rem;color:var(--text-muted);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .prop-grid{grid-template-columns:repeat(2,1fr);}
+  .prop-large{grid-column:span 1;}
+  .prop-large .prop-card-img{aspect-ratio:4/3;}
+  .listings-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .why-visual{display:none;}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .detail-body{grid-template-columns:1fr;}
+  .gallery-grid{height:350px;}
+  .testi-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .nav-links,.btn-nav{display:none;}
+  .hamburger{display:flex;}
+  .hero-stats{display:none;}
+  section{padding:5rem 1.5rem;}
+  .prop-grid,.listings-grid,.testi-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .contact-grid,.form-row{grid-template-columns:1fr;}
+  .detail-page,.contact-page{padding:3rem 1.5rem;}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto;height:auto;}
+  .gallery-main{grid-row:span 1;}
+  .gallery-grid img{height:200px;}
+  .filter-inner{flex-direction:column;}
+  .filter-select,.filter-input{min-width:100%;}
+  .listings-section{padding:3rem 1.5rem;}
+  .page-hero{padding:0 1.5rem 3rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">AURA<span>Properties</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('listings')" id="nav-listings">Properties</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    <li><a href="#about" onclick="showPage('home');setTimeout(()=>document.querySelector('#why').scrollIntoView({behavior:'smooth'}),300)">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">☀</div>
+    <button class="btn-nav" onclick="showPage('contact')">Get In Touch</button>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMobile()">Home</a>
+  <a onclick="showPage('listings');closeMobile()">Properties</a>
+  <a onclick="showPage('contact');closeMobile()">Contact</a>
+  <a onclick="showPage('contact');closeMobile()">Get In Touch</a>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- SCHEDULE MODAL -->
+<div class="modal-overlay" id="scheduleModal">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal('scheduleModal')">✕</div>
+    <h3>Schedule a Viewing</h3>
+    <p>Our team will contact you within 24 hours to confirm your appointment.</p>
+    <div class="form-group"><label>Full Name</label><input class="form-control" type="text" placeholder="Your full name"></div>
+    <div class="form-group"><label>Email</label><input class="form-control" type="email" placeholder="your@email.com"></div>
+    <div class="form-group"><label>Preferred Date</label><input class="form-control" type="date"></div>
+    <div class="form-group"><label>Message</label><textarea class="form-control" placeholder="Any specific requests..."></textarea></div>
+    <button class="btn-submit" onclick="submitModal()">Confirm Viewing Request</button>
+  </div>
+</div>
+
+<!-- ============== HOME PAGE ============== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premier Real Estate &amp; Developments</div>
+      <h1 class="hero-title">Luxury Living.<br><em>Exceptional</em><br>Investments.</h1>
+      <p class="hero-sub">AURA Properties curates the world's most distinguished residences — where architectural mastery meets unparalleled lifestyle.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('listings')">View Listings</button>
+        <button class="btn-outline" onclick="showPage('contact')">Contact Us</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Premium Listings</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">$2.4B</div><div class="hero-stat-label">Total Portfolio</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">32</div><div class="hero-stat-label">Global Cities</div></div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="section-inner">
+      <div class="featured-header fade-in">
+        <div>
+          <div class="section-label">Exclusive Portfolio</div>
+          <h2 class="section-title">Featured <em>Properties</em></h2>
+        </div>
+        <div class="right">
+          <button class="btn-outline" onclick="showPage('listings')">View All Properties →</button>
+        </div>
+      </div>
+      <div class="prop-grid fade-in">
+        <!-- Card 1 Large -->
+        <div class="prop-card prop-large" onclick="openDetail(0)">
+          <img class="prop-card-img" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80" alt="Azure Sky Penthouse" loading="lazy">
+          <div class="prop-card-overlay"><button onclick="event.stopPropagation();openDetail(0)">View Details</button></div>
+          <div class="prop-card-body">
+            <div class="prop-tag">Penthouse · For Sale</div>
+            <div class="prop-name">Azure Sky Penthouse</div>
+            <div class="prop-loc">📍 Dubai Marina, UAE</div>
+            <div class="prop-desc">Sky-high living redefined. This landmark penthouse offers panoramic views of the marina, triple-height ceilings, and bespoke Italian interiors.</div>
+            <div class="prop-footer">
+              <div class="prop-price">AED 28,500,000</div>
+              <div class="prop-details">
+                <span>🛏 5 Beds</span>
+                <span>🛁 6 Baths</span>
+                <span>📐 8,200 sqft</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="prop-card" onclick="openDetail(1)">
+          <img class="prop-card-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Palm Grove Villa" loading="lazy">
+          <div class="prop-card-overlay"><button onclick="event.stopPropagation();openDetail(1)">View Details</button></div>
+          <div class="prop-card-body">
+            <div class="prop-tag">Villa · For Sale</div>
+            <div class="prop-name">Palm Grove Villa</div>
+            <div class="prop-loc">📍 Palm Jumeirah, Dubai</div>
+            <div class="prop-desc">A private sanctuary on the world's most iconic island. Beachfront access, infinity pool, and curated interiors.</div>
+            <div class="prop-footer">
+              <div class="prop-price">AED 45,000,000</div>
+              <div class="prop-details"><span>🛏 6 Beds</span><span>📐 12,000 sqft</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="prop-card" onclick="openDetail(2)">
+          <img class="prop-card-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Meridian Residence" loading="lazy">
+          <div class="prop-card-overlay"><button onclick="event.stopPropagation();openDetail(2)">View Details</button></div>
+          <div class="prop-card-body">
+            <div class="prop-tag">Apartment · For Sale</div>
+            <div class="prop-name">Meridian Residence</div>
+            <div class="prop-loc">📍 Downtown Dubai, UAE</div>
+            <div class="prop-desc">Contemporary elegance in the heart of the city. Floor-to-ceiling glass, smart home integration.</div>
+            <div class="prop-footer">
+              <div class="prop-price">AED 8,200,000</div>
+              <div class="prop-details"><span>🛏 3 Beds</span><span>📐 2,800 sqft</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div class="why-visual fade-in">
+          <img class="why-img" src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80" alt="AURA Luxury" loading="lazy">
+          <div class="why-badge">
+            <div class="why-badge-num">25</div>
+            <div class="why-badge-text">Years of Excellence</div>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="section-label">Why Choose AURA</div>
+          <h2 class="section-title">Redefining <em>Luxury</em><br>Since 1999</h2>
+          <div class="divider"></div>
+          <p style="font-size:0.8rem;line-height:2;color:var(--text-dim);">For over two decades, AURA Properties has been synonymous with excellence in luxury real estate. Our portfolio spans the globe's most coveted addresses, delivering extraordinary residences to discerning clients who demand nothing less than perfection.</p>
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="why-icon">🌍</div>
+              <div><h4>Global Presence</h4><p>Operating across 32 cities in 18 countries. Our international reach ensures you have access to the finest properties in every premier market.</p></div>
+            </div>
+            <div class="why-feature">
+              <div class="why-icon">🏆</div>
+              <div><h4>Award-Winning Excellence</h4><p>Recipient of 40+ international real estate awards. Our commitment to quality and client satisfaction is recognized globally.</p></div>
+            </div>
+            <div class="why-feature">
+              <div class="why-icon">🔑</div>
+              <div><h4>White-Glove Service</h4><p>Every client receives dedicated, personalized service from acquisition through ownership — a truly seamless luxury experience.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-num" data-target="2400">0<span class="stat-suffix">+</span></div>
+        <div class="stat-label">Properties Sold</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-num" data-target="25">0<span class="stat-suffix">yrs</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-num" data-target="98">0<span class="stat-suffix">%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-num" data-target="32">0<span class="stat-suffix"></span></div>
+        <div class="stat-label">Global Cities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="fade-in" style="text-align:center;margin-bottom:1rem;">
+        <div class="section-label" style="justify-content:center;"><span style="display:none"></span>Client Voices</div>
+        <h2 class="section-title">Trusted by the <em>World's Most</em><br>Discerning Buyers</h2>
+        <div class="divider" style="margin:1.5rem auto 0;"></div>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card fade-in">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">AURA Properties delivered beyond every expectation. The penthouse we acquired surpassed anything we'd seen in 20 years of international property investment.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MR</div>
+            <div class="testi-info"><h5>Mohammed Al-Rashid</h5><span>Dubai · Portfolio Investor</span></div>
+          </div>
+        </div>
+        <div class="testi-card fade-in">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">From the first consultation to handover, every detail was handled with extraordinary care. AURA truly understands what luxury means.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SL</div>
+            <div class="testi-info"><h5>Sophie Laurentian</h5><span>Monaco · Private Client</span></div>
+          </div>
+        </div>
+        <div class="testi-card fade-in">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">The AURA team found us the perfect residence in three weeks. Their network and expertise in premium markets is genuinely unmatched worldwide.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">JC</div>
+            <div class="testi-info"><h5>James Chen</h5><span>Hong Kong · Tech Executive</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PREVIEW -->
+  <section id="contact-preview">
+    <div class="fade-in">
+      <div class="section-label">Begin Your Journey</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem);">Your Dream Residence <em>Awaits</em></h2>
+      <div class="divider"></div>
+      <p>Let our luxury real estate advisors guide you to your perfect property. Exclusive off-market listings available for qualified clients.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage('contact')">Contact Our Advisors</button>
+        <button class="btn-outline" onclick="showPage('listings')">Explore Properties</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand fade-in">
+        <a class="nav-logo" onclick="showPage('home')">AURA<span>Properties</span></a>
+        <p class="footer-desc">Building the Future of Luxury Living. AURA Properties is the world's premier luxury real estate company, operating across 32 global cities since 1999.</p>
+        <div class="footer-social">
+          <div class="social-icon" title="Instagram">📷</div>
+          <div class="social-icon" title="LinkedIn">💼</div>
+          <div class="social-icon" title="Twitter">🐦</div>
+          <div class="social-icon" title="YouTube">▶</div>
+        </div>
+      </div>
+      <div class="footer-col fade-in">
+        <h5>Properties</h5>
+        <ul>
+          <li><a onclick="showPage('listings')">All Listings</a></li>
+          <li><a onclick="showPage('listings')">Penthouses</a></li>
+          <li><a onclick="showPage('listings')">Villas</a></li>
+          <li><a onclick="showPage('listings')">Apartments</a></li>
+          <li><a onclick="showPage('listings')">Off-Plan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col fade-in">
+        <h5>Company</h5>
+        <ul>
+          <li><a>About AURA</a></li>
+          <li><a>Leadership</a></li>
+          <li><a>Awards</a></li>
+          <li><a>Press</a></li>
+          <li><a onclick="showPage('contact')">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col fade-in">
+        <h5>Contact</h5>
+        <ul>
+          <li><a>+971 4 123 4567</a></li>
+          <li><a>info@auraproperties.com</a></li>
+          <li><a>DIFC Gate Building<br>Dubai, UAE</a></li>
+          <li style="margin-top:1rem;"><a onclick="showPage('contact')">Book a Consultation →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AURA Properties. All rights reserved. Building the Future of Luxury Living.</p>
+      <p>Privacy Policy · Terms · Cookie Policy</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============== LISTINGS PAGE ============== -->
+<div class="page" id="page-listings">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label">Our Portfolio</div>
+      <h1>Premium <em style="font-style:italic;color:var(--gold-light);">Properties</em></h1>
+      <p>Curated luxury residences across the world's most coveted addresses</p>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <label>Property Type</label>
+        <select class="filter-select" id="filterType" onchange="applyFilters()">
+          <option value="">All Types</option>
+          <option value="Penthouse">Penthouse</option>
+          <option value="Villa">Villa</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Townhouse">Townhouse</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Location</label>
+        <select class="filter-select" id="filterLoc" onchange="applyFilters()">
+          <option value="">All Locations</option>
+          <option value="Dubai Marina">Dubai Marina</option>
+          <option value="Palm Jumeirah">Palm Jumeirah</option>
+          <option value="Downtown Dubai">Downtown Dubai</option>
+          <option value="DIFC">DIFC</option>
+          <option value="Abu Dhabi">Abu Dhabi</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Price (AED M)</label>
+        <input class="filter-input" type="number" id="filterMin" placeholder="Min" oninput="applyFilters()">
+      </div>
+      <div class="filter-group">
+        <label>Max Price (AED M)</label>
+        <input class="filter-input" type="number" id="filterMax" placeholder="Max" oninput="applyFilters()">
+      </div>
+      <button class="btn-filter-clear" onclick="clearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="listings-section">
+    <div class="listings-inner">
+      <div class="listings-info">
+        <p class="listings-count">Showing <strong id="listingCount">9</strong> premium properties</p>
+      </div>
+      <div class="listings-grid" id="listingsGrid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="max-width:1400px;margin:0 auto;border-top:none;">
+      <p>© 2024 AURA Properties. All rights reserved.</p>
+      <p style="cursor:pointer;color:var(--gold);" onclick="showPage('home')">← Back to Home</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============== DETAIL PAGE ============== -->
+<div class="page" id="page-detail">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-nav">
+        <a onclick="showPage('home')">Home</a> ›
+        <a onclick="showPage('listings')">Properties</a> ›
+        <span id="detailBreadcrumb">Property Details</span>
+      </div>
+      <div class="detail-header">
+        <div>
+          <div id="detailTag" style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;"></div>
+          <h1 class="detail-title" id="detailTitle"></h1>
+          <p class="detail-loc" id="detailLoc"></p>
+        </div>
+        <div><div class="detail-price" id="detailPrice"></div></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="detail-body">
+        <div class="detail-main">
+          <div class="section-label" style="margin-bottom:1rem;">Overview</div>
+          <p class="detail-desc" id="detailDesc"></p>
+          <div class="section-label" style="margin-bottom:1rem;">Property Features</div>
+          <div class="features-grid" id="featuresGrid"></div>
+          <div class="section-label" style="margin-bottom:1rem;">Amenities</div>
+          <div class="amenities-list" id="amenitiesList"></div>
+          <div class="section-label" style="margin-bottom:1rem;">Location</div>
+          <div class="map-placeholder" id="mapContainer">
+            <iframe id="mapIframe" src="" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="detail-sidebar">
+          <div class="agent-card">
+            <div class="agent-header">
+              <div class="agent-avatar" id="agentAvatar"></div>
+              <div>
+                <div class="agent-name" id="agentName"></div>
+                <div class="agent-role">Luxury Property Advisor</div>
+              </div>
+            </div>
+            <div class="agent-contact">
+              <a id="agentPhone">📞 +971 4 123 4567</a>
+              <a id="agentEmail">✉ advisor@auraproperties.com</a>
+              <a>🕐 Available Mon–Sat, 9am–7pm</a>
+            </div>
+            <button class="btn-schedule" onclick="openModal('scheduleModal')">📅 Schedule a Viewing</button>
+          </div>
+          <div class="contact-form">
+            <h4>Enquire About This Property</h4>
+            <div class="form-group"><label>Name</label><input class="form-control" type="text" placeholder="Your name"></div>
+            <div class="form-group"><label>Email</label><input class="form-control" type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Phone</label><input class="form-control" type="tel" placeholder="+971 ..."></div>
+            <div class="form-group"><label>Message</label><textarea class="form-control" placeholder="I'm interested in this property..."></textarea></div>
+            <button class="btn-submit" onclick="submitEnquiry()">Send Enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== CONTACT PAGE ============== -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="section-label">Get In Touch</div>
+        <h2>Let's Find Your <em style="font-family:var(--font-display);font-style:italic;color:var(--gold-light);">Perfect</em><br>Property</h2>
+        <div class="divider" style="margin-top:1rem;"></div>
+        <p>Our luxury property advisors are ready to guide you through our exclusive portfolio. Whether you're investing, relocating, or seeking your dream home, we're here to help.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div><h5>Head Office</h5><p>DIFC Gate Building, Level 14<br>Dubai International Financial Centre<br>Dubai, UAE 507004</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div><h5>Phone</h5><p>+971 4 123 4567<br>+971 50 987 6543</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉</div>
+            <div><h5>Email</h5><p>info@auraproperties.com<br>invest@auraproperties.com</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div><h5>Office Hours</h5><p>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: By Appointment Only</p></div>
+          </div>
+        </div>
+        <div class="social-row">
+          <div class="social-icon" title="Instagram">📷</div>
+          <div class="social-icon" title="LinkedIn">💼</div>
+          <div class="social-icon" title="Twitter">🐦</div>
+          <div class="social-icon" title="YouTube">▶</div>
+          <div class="social-icon" title="Facebook">👍</div>
+        </div>
+        <div class="contact-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.178508685083!2d55.27926!3d25.204849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1ceb7e2!2sDubai%20International%20Financial%20Centre!5e0!3m2!1sen!2sae!4v1701234567890" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="contact-form-full">
+          <h3>Send Us a Message</h3>
+          <p>Complete the form and a dedicated advisor will respond within 4 business hours.</p>
+          <div id="contactSuccess" class="success-msg">
+            <h4>Message Received</h4>
+            <p>Thank you for reaching out. Your dedicated advisor will contact you within 4 business hours.</p>
+          </div>
+          <div id="contactFormWrap">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input class="form-control" id="cfFirst" type="text" placeholder="First name" required></div>
+              <div class="form-group"><label>Last Name</label><input class="form-control" id="cfLast" type="text" placeholder="Last name"></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input class="form-control" id="cfEmail" type="email" placeholder="your@email.com" required></div>
+            <div class="form-group"><label>Phone Number</label><input class="form-control" id="cfPhone" type="tel" placeholder="+971 50 000 0000"></div>
+            <div class="form-group">
+              <label>I'm Interested In</label>
+              <select class="form-control" id="cfInterest">
+                <option>Buying a Property</option>
+                <option>Investment Advice</option>
+                <option>Off-Plan Projects</option>
+                <option>Property Management</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea class="form-control" id="cfMessage" rows="5" placeholder="Tell us about your requirements, budget, or preferred locations..." required></textarea></div>
+            <button class="btn-submit" onclick="submitContact()">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="max-width:1400px;margin:0 auto;border-top:1px solid var(--glass-border);padding-top:2rem;">
+      <p>© 2024 AURA Properties. All rights reserved. Building the Future of Luxury Living.</p>
+      <p style="cursor:pointer;" onclick="showPage('home')">← Back to Home</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== DATA =====
+const properties = [
+  {
+    id:0, type:'Penthouse', tag:'Penthouse · For Sale', name:'Azure Sky Penthouse',
+    location:'Dubai Marina, UAE', price:'AED 28,500,000', priceNum:28.5,
+    desc:'Sky-high living redefined. This landmark penthouse commands panoramic views of the Dubai Marina skyline and Arabian Gulf. Triple-height ceilings, a 3,000 sqft wraparound terrace, private pool, and bespoke Italian interiors by Studio Luca Meda make this one of the most coveted addresses in the Middle East. Full smart-home integration, private elevator, and 24/7 concierge.',
+    beds:5, baths:6, size:'8,200', parking:3,
+    amenities:['Private Pool','Smart Home','24/7 Concierge','Gym & Spa','Private Elevator','Panoramic Views','Wine Cellar','Home Cinema'],
+    imgs:[
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80'
+    ],
+    agent:{name:'Khalid Al-Mazrouei', initials:'KM'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.7!2d55.145!3d25.0817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6ba4b0de5e4f%3A0xa85d584fcd7d6e07!2sDubai%20Marina!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:1, type:'Villa', tag:'Villa · For Sale', name:'Palm Grove Villa',
+    location:'Palm Jumeirah, Dubai', price:'AED 45,000,000', priceNum:45,
+    desc:'A private sanctuary on the world\'s most iconic island. This signature beachfront villa offers direct beach access, a 40m infinity pool, and lush tropical gardens. Six opulent suites, a cinema, wine cellar, and a separate guest house complete this extraordinary residence. Designed by the award-winning Zaha Hadid Architects with bespoke finishes throughout.',
+    beds:6, baths:8, size:'12,000', parking:6,
+    amenities:['Beachfront Access','Infinity Pool','Private Garden','Home Cinema','Wine Cellar','Guest House','Helipad','Yacht Dock'],
+    imgs:[
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80'
+    ],
+    agent:{name:'Amira Hassan', initials:'AH'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.5!2d55.136!3d25.112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f0ba534c54b55%3A0x9b94bb9b3f3e43d8!2sPalm%20Jumeirah!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:2, type:'Apartment', tag:'Apartment · For Sale', name:'Meridian Residence',
+    location:'Downtown Dubai, UAE', price:'AED 8,200,000', priceNum:8.2,
+    desc:'Contemporary elegance in the pulsating heart of the city. This impeccably designed 3-bedroom residence features floor-to-ceiling glass walls framing iconic views of Burj Khalifa and the Dubai Fountain. Integrated smart home system, premium marble finishes, and access to a world-class amenity floor complete this exceptional offering.',
+    beds:3, baths:4, size:'2,800', parking:2,
+    amenities:['Burj View','Smart Home','Rooftop Pool','Concierge','Gym','Valet Parking','Kids Play Area','Business Lounge'],
+    imgs:[
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80',
+      'https://images.unsplash.com/photo-1560184897-ae75f418493e?w=600&q=80',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80'
+    ],
+    agent:{name:'Sarah Mitchell', initials:'SM'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.178508685083!2d55.2796!3d25.1973!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496c1b4209%3A0xa12be5e8d1d66f5e!2sDowntown%20Dubai!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:3, type:'Penthouse', tag:'Penthouse · For Sale', name:'Ciel Tower Crown',
+    location:'Dubai Marina, UAE', price:'AED 52,000,000', priceNum:52,
+    desc:'The pinnacle of Dubai Marina living. This extraordinary crown penthouse occupies the entire top floor of the iconic Ciel Tower — the world\'s tallest residential tower. Four bedrooms, a private rooftop observatory, and unobstructed 360-degree views from the Gulf to the Hajar Mountains.',
+    beds:4, baths:5, size:'10,500', parking:4,
+    amenities:['360° Views','Rooftop Observatory','Private Pool','Butler Service','Wellness Spa','Private Lift','Wine Room','Staff Quarters'],
+    imgs:[
+      'https://images.unsplash.com/photo-1560184897-ae75f418493e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80'
+    ],
+    agent:{name:'Omar Abdullah', initials:'OA'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.7!2d55.145!3d25.0817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6ba4b0de5e4f%3A0xa85d584fcd7d6e07!2sDubai%20Marina!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:4, type:'Villa', tag:'Villa · For Sale', name:'Emirates Hills Estate',
+    location:'Emirates Hills, Dubai', price:'AED 75,000,000', priceNum:75,
+    desc:'The most prestigious private golf community in the Middle East. This palatial estate sits on an expansive 30,000 sqft plot overlooking the 18th fairway. Ten bedrooms, a 20m lap pool, dedicated staff quarters, triple garage, and manicured gardens designed by landscape architect Patrick Watson.',
+    beds:10, baths:12, size:'22,000', parking:8,
+    amenities:['Golf Course View','Olympic Pool','Tennis Court','Staff Quarters','Gym','Home Cinema','Garage for 8','Formal Gardens'],
+    imgs:[
+      'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80'
+    ],
+    agent:{name:'Alexandra Petrova', initials:'AP'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28908!2d55.145!3d25.112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f0ba534c54b55%3A0x9b94bb9b3f3e43d8!2sEmirates%20Hills!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:5, type:'Apartment', tag:'Apartment · For Sale', name:'DIFC Prestige Suite',
+    location:'DIFC, Dubai', price:'AED 6,500,000', priceNum:6.5,
+    desc:'At the epicenter of Dubai\'s financial universe. This sleek 2-bedroom residence in the heart of DIFC caters to the world\'s most successful professionals. Polished concrete, floor-to-ceiling glass, and direct access to 60+ world-class restaurants and galleries.',
+    beds:2, baths:3, size:'1,950', parking:2,
+    amenities:['DIFC Access','Restaurant Row','Concierge','Gym','Rooftop Terrace','Business Centre','Valet','Art Gallery'],
+    imgs:[
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=80',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80'
+    ],
+    agent:{name:'Khalid Al-Mazrouei', initials:'KM'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.178508685083!2d55.27926!3d25.204849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1ceb7e2!2sDubai%20International%20Financial%20Centre!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:6, type:'Villa', tag:'Villa · For Sale', name:'Saadiyat Beach Villa',
+    location:'Saadiyat Island, Abu Dhabi', price:'AED 32,000,000', priceNum:32,
+    desc:'UNESCO-heritage adjacent and steps from pristine white sand beaches. This architectural masterpiece on Saadiyat Island features 7 bedrooms, a private beach club, rooftop infinity pool, and gallery-like interiors. Adjacent to the Louvre Abu Dhabi and Guggenheim.',
+    beds:7, baths:8, size:'9,500', parking:5,
+    amenities:['Private Beach','Infinity Pool','Beach Club','Art Gallery','Smart Home','Gym','Spa','Yoga Pavilion'],
+    imgs:[
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80',
+      'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80'
+    ],
+    agent:{name:'Amira Hassan', initials:'AH'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28908!2d54.424!3d24.536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e4d6a3f3f3f3f%3A0x3f3f3f3f3f3f3f3f!2sSaadiyat%20Island!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:7, type:'Townhouse', tag:'Townhouse · For Sale', name:'Arabella Townhouse',
+    location:'Dubai Hills Estate, Dubai', price:'AED 4,800,000', priceNum:4.8,
+    desc:'Elegant townhouse living within the prestigious Dubai Hills Estate. This four-bedroom corner unit features a private garden, rooftop terrace with park views, and a fully-fitted Miele kitchen. Walking distance to Dubai Hills Mall and the 18-hole championship golf course.',
+    beds:4, baths:4, size:'3,600', parking:2,
+    amenities:['Park Views','Private Garden','Rooftop Terrace','Miele Kitchen','Pool Access','Tennis Courts','School Nearby','Golf Access'],
+    imgs:[
+      'https://images.unsplash.com/photo-1560184897-ae75f418493e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80'
+    ],
+    agent:{name:'Sarah Mitchell', initials:'SM'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28908!2d55.21!3d25.126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b1234567890%3A0x1234567890abcdef!2sDubai%20Hills%20Estate!5e0!3m2!1sen!2sae!4v1701234567890'
+  },
+  {
+    id:8, type:'Apartment', tag:'Apartment · For Sale', name:'Bluewaters Bay Suite',
+    location:'Bluewaters Island, Dubai', price:'AED 11,500,000', priceNum:11.5,
+    desc:'Island living with Ain Dubai as your backdrop. This spectacular sea-facing 4-bedroom apartment on Bluewaters Island commands 270-degree views of the world\'s largest observation wheel. Sweeping wraparound balcony, designer kitchen, and access to an island-wide lifestyle of curated restaurants and retail.',
+    beds:4, baths:5, size:'4,200', parking:2,
+    amenities:['Ain Dubai View','Wraparound Balcony','Beach Access','Pool','Gym','Concierge','Dining Below','Valet'],
+    imgs:[
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&q=80',
+      'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80'
+    ],
+    agent:{name:'Omar Abdullah', initials:'OA'},
+    mapSrc:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613!2d55.123!3d25.081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6ba4b0de5e4f%3A0xa85d584fcd7d6e07!2sBluewaters%20Island!5e0!3m2!1sen!2sae!4v1701234567890'
+  }
+];
+
+// ===== NAVIGATION =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Update nav active
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el = document.getElementById('nav-'+id);
+  if(el) el.classList.add('active');
+  if(id==='listings') renderListings(properties);
+}
+
+function openDetail(idx){
+  const p = properties[idx];
+  document.getElementById('detailBreadcrumb').textContent = p.name;
+  document.getElementById('detailTag').textContent = p.tag;
+  document.getElementById('detailTitle').textContent = p.name;
+  document.getElementById('detailLoc').textContent = '📍 ' + p.location;
+  document.getElementById('detailPrice').textContent = p.price;
+  document.getElementById('agentAvatar').textContent = p.agent.initials;
+  document.getElementById('agentName').textContent = p.agent.name;
+  // Gallery
+  const gg = document.getElementById('galleryGrid');
+  gg.innerHTML = `
+    <div class="gallery-main"><img src="${p.imgs[0]}" alt="${p.name}" loading="lazy"></div>
+    <div class="gallery-thumb"><img src="${p.imgs[1]||p.imgs[0]}" alt="${p.name}" loading="lazy"></div>
+    <div class="gallery-thumb"><img src="${p.imgs[2]||p.imgs[0]}" alt="${p.name}" loading="lazy"></div>`;
+  document.getElementById('detailDesc').textContent = p.desc;
+  // Features
+  document.getElementById('featuresGrid').innerHTML = `
+    <div class="feature-item"><div class="feature-icon">🛏</div><div class="feature-val">${p.beds}</div><div class="feature-label">Bedrooms</div></div>
+    <div class="feature-item"><div class="feature-icon">🛁</div><div class="feature-val">${p.baths}</div><div class="feature-label">Bathrooms</div></div>
+    <div class="feature-item"><div class="feature-icon">📐</div><div class="feature-val">${p.size}</div><div class="feature-label">Sq Ft</div></div>
+    <div class="feature-item"><div class="feature-icon">🚗</div><div class="feature-val">${p.parking}</div><div class="feature-label">Parking</div></div>`;
+  // Amenities
+  document.getElementById('amenitiesList').innerHTML = p.amenities.map(a=>`<div class="amenity-tag">${a}</div>`).join('');
+  // Map
+  document.getElementById('mapIframe').src = p.mapSrc;
+  showPage('detail');
+}
+
+// ===== LISTINGS =====
+function renderListings(data){
+  const grid = document.getElementById('listingsGrid');
+  document.getElementById('listingCount').textContent = data.length;
+  if(data.length===0){
+    grid.innerHTML=`<div class="no-results"><h3>No Properties Found</h3><p>Try adjusting your filters to explore more listings.</p></div>`;
+    return;
+  }
+  grid.innerHTML = data.map(p=>`
+    <div class="listing-card fade-in" onclick="openDetail(${p.id})">
+      <div class="listing-card-img-wrap">
+        <img class="listing-card-img" src="${p.imgs[0]}&w=600" alt="${p.name}" loading="lazy">
+        <div class="listing-badge">${p.type}</div>
+      </div>
+      <div class="listing-card-body">
+        <div class="listing-name">${p.name}</div>
+        <div class="listing-loc">📍 ${p.location}</div>
+        <div class="listing-desc">${p.desc.substring(0,100)}...</div>
+        <div class="listing-meta">
+          <span>🛏 ${p.beds} Beds</span>
+          <span>🛁 ${p.baths} Baths</span>
+          <span>📐 ${p.size} sqft</span>
+        </div>
+        <div class="listing-footer">
+          <div class="listing-price">${p.price}</div>
+          <button class="btn-details" onclick="event.stopPropagation();openDetail(${p.id})">View Details</button>
+        </div>
+      </div>
+    </div>`).join('');
+  setTimeout(()=>observeFade(),50);
+}
+
+function applyFilters(){
+  const type = document.getElementById('filterType').value;
+  const loc = document.getElementById('filterLoc').value;
+  const minP = parseFloat(document.getElementById('filterMin').value)||0;
+  const maxP = parseFloat(document.getElementById('filterMax').value)||999;
+  const filtered = properties.filter(p=>{
+    if(type && p.type!==type) return false;
+    if(loc && !p.location.includes(loc)) return false;
+    if(p.priceNum < minP || p.priceNum > maxP) return false;
+    return true;
+  });
+  renderListings(filtered);
+}
+
+function clearFilters(){
+  document.getElementById('filterType').value='';
+  document.getElementById('filterLoc').value='';
+  document.getElementById('filterMin').value='';
+  document.getElementById('filterMax').value='';
+  renderListings(properties);
+}
+
+// ===== MODALS =====
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+function showNotif(msg){
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),3000);
+}
+
+function submitModal(){
+  closeModal('scheduleModal');
+  showNotif('✓ Viewing request submitted. We\'ll be in touch shortly.');
+}
+
+function submitEnquiry(){
+  showNotif('✓ Enquiry sent. Your advisor will respond within 4 hours.');
+}
+
+function submitContact(){
+  const first = document.getElementById('cfFirst').value.trim();
+  const email = document.getElementById('cfEmail').value.trim();
+  const msg = document.getElementById('cfMessage').value.trim();
+  if(!first||!email||!msg){showNotif('⚠ Please fill in all required fields.');return;}
+  document.getElementById('contactFormWrap').style.display='none';
+  document.getElementById('contactSuccess').style.display='block';
+  showNotif('✓ Message received. Thank you!');
+}
+
+// ===== THEME =====
+function toggleTheme(){
+  const t = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', t==='dark'?'light':'dark');
+  document.querySelector('.theme-toggle').textContent = t==='dark'?'🌙':'☀';
+}
+
+// ===== MOBILE MENU =====
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// ===== SCROLL NAV =====
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== STATS COUNTER =====
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target = parseInt(el.dataset.target);
+    const suffix = el.querySelector('.stat-suffix')?.textContent||'';
+    let count = 0;
+    const step = Math.ceil(target/60);
+    const timer = setInterval(()=>{
+      count = Math.min(count+step, target);
+      const mainText = count.toLocaleString();
+      el.innerHTML = mainText + `<span class="stat-suffix">${suffix}</span>`;
+      if(count>=target) clearInterval(timer);
+    },25);
+  });
+}
+
+// ===== FADE IN =====
+function observeFade(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        if(e.target.closest('#stats')) animateCounters();
+      }
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded',()=>{
+  renderListings(properties);
+  observeFade();
+});
+</script>
+</body>
+</html>
